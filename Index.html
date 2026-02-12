@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueChats Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body class="whatsapp-theme" id="app-body">
+    <div id="app-container">
+        <div class="sidebar">
+            <div class="side-header">
+                <div class="header-top">
+                    <h3>TrueChats</h3>
+                    <select id="theme-selector" onchange="changeTheme()">
+                        <option value="whatsapp-theme">WhatsApp</option>
+                        <option value="dark-theme">Dark Mode</option>
+                        <option value="royal-blue">Royal Blue</option>
+                    </select>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search or start new chat">
+                </div>
+            </div>
+            <div id="contacts-list" class="contacts-list">
+                </div>
+        </div>
+
+        <div class="chat-main" id="chat-welcome-screen">
+            <div class="welcome-msg">
+                <h2>Welcome to TrueChats</h2>
+                <p>Select a contact to start messaging</p>
+            </div>
+        </div>
+
+        <div class="chat-main hidden" id="active-chat-window">
+            <div class="chat-header">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" id="target-avatar" alt="user">
+                    <div>
+                        <span id="target-name">Contact Name</span>
+                        <small id="online-status">online</small>
+                    </div>
+                </div>
+                <div class="call-icons">
+                    <button onclick="startCall('audio')">📞</button>
+                    <button onclick="startCall('video')">📹</button>
+                </div>
+            </div>
+            
+            <div id="chat-messages" class="chat-messages"></div>
+
+            <div class="input-bar">
+                <button class="emoji-btn">😊</button>
+                <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="handleSendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="call-screen" class="hidden">
+        <div class="video-grid">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <video id="localVideo" autoplay muted playsinline></video>
+        </div>
+        <div class="call-controls">
+            <button class="end-call" onclick="endCall()">End Call</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
